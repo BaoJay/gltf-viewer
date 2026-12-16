@@ -1,0 +1,22 @@
+# Thư viện, cài lại bằng npm install
+node_modules/
+
+# Thư mục build tạm (bản dùng được là "glTF viewer.html", vẫn giữ trong git)
+dist/
+dist-mockup/
+
+# Model dùng để xem thử, thường nặng và là asset nội bộ
+*.glb
+*.gltf
+
+# Log và biến môi trường
+*.log
+.env
+.env.*
+!.env.example
+
+# File riêng của máy và trình soạn thảo
+.DS_Store
+.vscode/
+.idea/
+.claude/settings.local.json

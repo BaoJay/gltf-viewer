@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>glTF viewer</title>
+<meta name="description" content="Công cụ xem kích thước model glTF và so tỉ lệ với người.">
+</head>
+<body data-screen="empty">
+<div class="app">
+  <h1 class="mark">glTF viewer</h1>
+
+  <main class="start" id="start">
+    <div class="drop" id="drop" aria-live="polite">
+      <p class="drop-title" id="dropTitle"></p>
+      <p class="drop-note" id="dropNote"></p>
+    </div>
+    <button type="button" class="btn btn--primary" id="pick">Chọn file</button>
+  </main>
+
+  <main class="viewer" id="viewer" hidden>
+    <div class="stage" id="stage">
+      <canvas id="canvas" role="img" aria-label="Model 3D, kéo chuột để xoay, lăn để phóng to"></canvas>
+      <div class="tags" id="tags" aria-hidden="true">
+        <span class="tag"></span><span class="tag"></span><span class="tag"></span>
+      </div>
+      <p class="scale" id="scale"></p>
+    </div>
+
+    <aside class="card" aria-label="Thông tin model">
+      <h2 class="card-head" id="fileName"></h2>
+      <div class="part notice" id="notice" role="alert" hidden></div>
+      <dl class="cells">
+        <div><dt>Dài</dt><dd class="num" id="vL"></dd></div>
+        <div><dt>Rộng</dt><dd class="num" id="vW"></dd></div>
+        <div><dt>Cao</dt><dd class="num" id="vH"></dd></div>
+        <div><dt>Tổng tam giác</dt><dd class="num" id="vT"></dd></div>
+      </dl>
+      <div class="part ground" id="ground" hidden>
+        <p id="groundText"></p>
+        <button type="button" class="btn" id="snap">Xem khi chạm nền</button>
+      </div>
+      <div class="part">
+        <label class="switch"><span>So với người</span>
+          <input type="checkbox" role="switch" id="human"></label>
+        <div class="human-more" id="humanMore" hidden>
+          <div class="field">
+            <label for="height">Chiều cao người (cm)</label>
+            <input class="num" id="height" name="height" type="number" inputmode="numeric" min="50" max="250" step="5" value="170" autocomplete="off">
+          </div>
+          <p class="ratio" id="ratio"></p>
+        </div>
+      </div>
+      <div class="keys">
+        <button type="button" id="reset">Về góc ban đầu</button>
+        <button type="button" id="other">Mở file khác</button>
+      </div>
+    </aside>
+  </main>
+  <input type="file" id="file" multiple hidden accept=".glb,.gltf,.bin,.png,.jpg,.jpeg,.webp,.avif,.ktx2">
+  <div class="overlay" role="status" id="overlay" hidden><p id="overlayText"></p></div>
+</div>
+
+<script type="module" src="./main.js"></script>
+</body>
+</html>
